@@ -8,6 +8,9 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/skeleton/2.0.4/skeleton.min.css"
         integrity="sha512-EZLkOqwILORob+p0BXZc+Vm3RgJBOe1Iq/0fiI7r/wJgzOFZMlsqTa29UEl6v6U6gsV4uIpsNZoV32YZqrCRCQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./index.css">
     <link rel="stylesheet" href="./api_lib/myApiStyles.css">
     <script src="https://cdn.jsdelivr.net/npm/p5@1.11.10/lib/p5.min.js"></script>
@@ -15,8 +18,25 @@
 
 <body>
     <main>
-        <div class="page" id="page1" title="Side 1">
-            <h1>No menu</h1>
+        <div class="page" id="forside" title="Side 1">
+            <div id="simon-bg"></div>
+            <div>
+                <img id="leftHand" class="decoration" src="./assets/hand.webp">
+                <img id="rightHand" class="decoration" src="./assets/hand.webp">
+                <img id="forsideSimon" class="decoration" src="./assets/suitedSimonHalf.png">
+                <img id="forsideSimonHead" class="decoration" src="./assets/simonHead.png">
+                <img id="forsideSimonBody" class="decoration" src="./assets/simonBody.png">
+            </div>
+            <h1 id="forside-titel">Father n' Son Games</h1>
+            <div id="spil-container">
+                <h2 id="spil-titel">Spil Titel</h2>
+                <div id="spil-karrusel">
+                    <div id="spotlight" class="spil">Spotlight</div>
+                    <div id="hiroshima" class="spil selected">Hiroshima</div>
+                    <div id="whackamole" class="spil">Whackamole</div>
+                </div>
+                <h3 id="spil-beskrivelse">Spil beskrivelse</h3>
+            </div>
         </div>
     </main>
     <script src="./index.js"></script>

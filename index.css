@@ -1,24 +1,203 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Momo+Trust+Display&display=swap');
 
-
+:root {
+    --spotlight: rgb(204, 0, 255);
+    --spotlightDark: rgb(86, 0, 108);
+    --hiroshima: red;
+    --hiroshimaDark: rgb(111, 0, 0);
+    --whackamole: rgb(0, 255, 34);
+    --whackamoleDark: rgb(0, 82, 11);
+    --shadow: rgb(53, 53, 53);
+    --lightGrey: rgba(162, 161, 161, 0.342);
+}
 body,
 * {
     font-family: "open sans";
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Lexend"
+}
 
+#simon-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: url("./assets/simonBg.png");
+    background-repeat: repeat;
+    background-size: 1080px 830px;
+    animation: fall 12s linear infinite;
+}
+
+.decoration {
+    position: absolute;
+}
+#leftHand {
+    scale: 0.4;
+    top: 40vh;
+    left: 3vw;
+    z-index: 1;
+    animation: handBase 5s infinite ease-in-out;
+}
+#rightHand {
+    scale: -0.4 0.4;
+    top: 40vh;
+    right: 3vw;
+    z-index: 1;
+    animation: handBase 5s infinite ease-in-out;
+}
+#forsideSimon {
+    width: 22vw;
+    height: auto;
+    left: 50%;
+    top: 22%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    user-select: none;
+    opacity: 0;
+}
+#forsideSimonHead {
+    width: 22vw;
+    height: auto;
+    left: 50%;
+    top: 22.3%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    user-select: none;
+    animation: simonHeadBase 5s infinite ease-in-out;
+}
+#forsideSimonBody {
+    width: 22vw;
+    height: auto;
+    left: 50%;
+    top: 22%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    user-select: none;
 }
 
 .page {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
-    /* grid layout */
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
     position: fixed;
+    align-items: center;
     left: 0;
+    text-align: center;
+    padding: 30px;
+}
+#forside-titel {
+    font-size: 7vh;
+    text-shadow:  0 0 2px rgb(3, 3, 3);
+    margin-bottom: 3vh;
+    z-index: 2;
+}
+#spil-container {
+    /*border: 2px solid grey;*/ 
+    margin-top: 8vh;
+    width: 70%;
+}
+#spil-titel {
+    margin: 0;
+    font-size: 3rem;
+    z-index: 1;
+    font-weight: 400;
+    position: relative;
+    text-shadow: 0 0 5px white;
+    opacity: 0; /*GØR DEN USYNLIG*/
+}
+#spil-karrusel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    backdrop-filter: blur(2px);
+    z-index: 0;
+    box-shadow: 0 0 5px rgb(132, 131, 131), inset 0 0 15px white;
+    background-color: var(--lightGrey);
+    border-radius: 10px;
+}
+#spil-karrusel {
+    position: relative;
+    height: 20vw;
+    margin:5px 80px 20px 80px;
+    padding: 10px;
+    gap: 5px;
+    display: flex;
+    flex-direction: row;
+}
+#spil-beskrivelse {
+    font-size: 1.8rem;
+    height: fit-content;
+    min-height: 5vh;
+    background-color: var(--lightGrey);
+    border-radius: 10px;
+    width: 30vw;
+    justify-self: center;
+    padding: 0.5rem;
+    color: rgb(46, 46, 46);
+    text-shadow: 0 0 1px rgb(64, 64, 64);
+    /*SKAL DEN VÆRE DER??*/
+    box-shadow: 0 0 5px rgb(132, 131, 131), inset 0 0 20px white;
+    backdrop-filter: blur(2px);
+    letter-spacing: 0.5px;
+}
+.spil {
+    position: relative;
+    flex: 1;
+    /*border: 2px solid grey;*/
+    background-color: white;
+    color: whitesmoke;
+    font-weight: 500;
+    box-sizing: border-box;
+    border-radius: 12px;
+    transition: 0.4s cubic-bezier(.33,.82,.67,1.22);
+    background-size:cover;
+    background-position: center;
+    font-size: 1.5rem;
+    z-index: 3;
+    min-width: 10vw;
 }
 
+.selected {
+    flex-grow: 2.5;
+    font-size: 2rem;
+}
+
+#spotlight {
+    border: 2px solid var(--spotlightDark);
+    text-shadow: 0 0 3px var(--spotlight); 
+    box-shadow: inset 0 0 12px var(--spotlight), 0 0 5px var(--shadow);
+    background-image: url("./assets/spotlightBg3.jpg");
+}
+#hiroshima {
+    border: 2px solid var(--hiroshimaDark);
+    text-shadow: 0 0 3px var(--hiroshima);
+    box-shadow: inset 0 0 12px var(--hiroshima), 0 0 5px var(--shadow);
+    background-image: url("./assets/hiroshima.jpg");
+}
+#whackamole {
+    border: 2px solid var(--whackamoleDark);
+    text-shadow: 0 0 3px var(--whackamole);
+    box-shadow: inset 0 0 12px var(--whackamole), 0 0 5px var(--shadow);
+    background-image: url("./assets/whackamoleBg.jpg");
+}
+
+@keyframes fall {
+    from { background-position: 0 0; }
+    to   { background-position: 0 830px; }
+}
+
+@keyframes simonHeadBase {
+    0% {transform: translate(-50%, -50%);}
+    50% {transform: translate(-50%,calc(-50% + 10px));}
+    100% {transform: translate(-50%,-50%);}
+}
+
+@keyframes handBase {
+    0% {transform: translate(0);}
+    50% {transform: translate(-5px,25px);}
+    100% {transform: translate(0);}
+}

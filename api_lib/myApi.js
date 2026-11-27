@@ -1,5 +1,5 @@
 // Dine genbrugelige API-funktioner kommer her.
-
+let typingInterval
 
 //toastDiv: Demands an HTML element with id="toast", or send a custom ID name  
 //txt : the text the toast will display
@@ -167,4 +167,18 @@ function sizeCanvas(sidebar = '.sidebar'){
 
 function windowResized(){
     sizeCanvas()
+}
+
+function typeText(text,to,delayMs) {
+    clearInterval(typingInterval)
+    const el = document.querySelector(to)
+    el.textContent =""
+    let i = 1
+    typingInterval = setInterval(() => {
+        el.textContent = text.slice(0,i)
+        i++
+        if (i > text.length) {
+            clearInterval()
+        }
+    },delayMs)
 }
