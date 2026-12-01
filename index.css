@@ -20,6 +20,46 @@ body,
     font-family: "Lexend"
 }
 
+#splash {
+    position: absolute;
+    inset: 0;
+    left: 0;
+    top: -20vh;
+    width: 100vw;
+    height: 120vh;
+    z-index: 10;
+    animation: splash 5s forwards;
+    background-color: white;
+}
+#splash-bg {
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    background-color: black;
+    animation: splashBackground 5s forwards;
+}
+#splash-simon {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    height: 102vh;
+}
+#splash-trump {
+    position: absolute;
+    left: 27%;
+    bottom: -25vh;
+    height: 120vh;
+    animation: swoopTrump 3s forwards;
+}
+#splash-bibi {
+    position: absolute;
+    right: 27%;
+    bottom: -25vh;
+    height: 120vh;
+    animation: swoopBibi 3s forwards;
+}
+
 #simon-bg {
     position: fixed;
     inset: 0;
@@ -200,4 +240,33 @@ body,
     0% {transform: translate(0);}
     50% {transform: translate(-5px,25px);}
     100% {transform: translate(0);}
+}
+
+@keyframes splash {
+    0%   { opacity: 1; transform: translateY(0) scale(1);       animation-timing-function: linear; }
+    65%  { opacity: 1; transform: translateY(0) scale(1.1);     animation-timing-function: ease-out; }
+    75%  { opacity: 1; transform: translateY(100px) scale(1.5); }
+    80%  { opacity: 1; transform: translateY(100px) scale(1.5); animation-timing-function: ease-in-out; }
+    88%  { opacity: 1; transform: translateY(0) scale(1);       animation-timing-function: ease-in-out; }
+    100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+
+@keyframes splashBackground {
+    0%, 60% { opacity: 0; animation-timing-function: ease-in-out; }
+    75%, 80% { opacity: 1; animation-timing-function: ease-out; }
+    100% { opacity: 0; }
+}
+
+@keyframes swoopTrump {
+    0% {transform: rotateZ(-180deg) translateY(-95vh)}
+    33% {transform: rotateZ(-180deg) translateY(-95vh)}
+    66% {transform: rotateZ(0deg) translateY(0px)}
+    100% {transform: rotateZ(-100deg) translateY(-195vh)}
+}
+
+@keyframes swoopBibi {
+    0% {transform: rotateZ(180deg) translateY(-95vh)}
+    33% {transform: rotateZ(180deg) translateY(-95vh)}
+    66% {transform: rotateZ(0deg) translateY(0px)}
+    100% {transform: rotateZ(100deg) translateY(-195vh)}
 }

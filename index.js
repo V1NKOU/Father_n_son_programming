@@ -13,8 +13,11 @@ const gameInfo = {
         description:"Asta, den lille slyngel, har for længe pisset mig af. Bank hende med hammeren så hurtigt som muligt når hun dukker op fra hullerne."
     }
 }
-
+let images = {}
+let typingInterval
 function setup(){
+
+    loadImgs()
 
     const games = document.querySelectorAll('.spil')
     for (let i=0; i < games.length; i++) {
@@ -28,7 +31,40 @@ function setup(){
         //document.getElementById("spil-beskrivelse").textContent = gameInfo.spotlight.description
     }
 
-    typeTextAndAnimate(gameInfo[document.querySelector(".selected").id].description, "#spil-beskrivelse", 30)
+
+    //SPLASHSCREEN STUFF
+    setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody1},3970)
+    setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody2},4100)
+
+
+    setTimeout(()=> {
+        typeTextAndAnimate(gameInfo[document.querySelector(".selected").id].description, "#spil-beskrivelse", 30)
+        document.getElementById("splash").style.display = "none"
+    }, 5000)
+
+    
+}
+
+function loadImgs() {
+    images = {
+        hand:"./assets/hand.webp",
+        hiroshimaImg:"./assets/hiroshima.jpg",
+        spotlightImg:"./assets/spotlightBg3.jpg",
+        whackamoleImg:"./assets/whackamoleBg.jpg",
+        lightSimon:"./assets/lightSimon.png",
+        simonHalfHead:"./assets/simonBabyHead.png",
+        simonHead:"./assets/simonHead.png",
+        mainBg:"./assets/simonBg.png",
+        simonHalfBody:"./assets/simonBody.png",
+        simonFullBody0:"./assets/suitedSimon0.png",
+        simonFullBody1:"./assets/suitedSimon1.png",
+        simonFullBody2:"./assets/suitedSimon2.png",
+        bibiKiss:"./assets/bibiKiss.png",
+        trumpKiss:"./assets/trumpKiss.png"
+    }
+    Object.values(images).forEach(src => {
+        new Image().src = src
+    })
 }
 
 function typeTextAndAnimate(text,to,delayMs) {
@@ -37,16 +73,17 @@ function typeTextAndAnimate(text,to,delayMs) {
     el.textContent =""
     let i = 1
     let c = -1
-    let photo1 = "./assets/simonHead.png"
-    let photo2 = "./assets/simonBabyHead.png"
+    let photo1 = images.simonHead
+    let photo2 = images.simonHalfHead
     typingInterval = setInterval(() => {
         el.textContent = text.slice(0,i)
         i++
         if (i > text.length) {
-            document.getElementById("forsideSimonHead").src = photo1
             clearInterval(typingInterval)
+            document.getElementById("forsideSimonHead").src = photo1
+            return
         }
-        if (i % 5 == 0) {
+        if (i % 6 == 0) {
             c *= -1
             if (c==1) document.getElementById("forsideSimonHead").src = photo1
             if (c==-1) document.getElementById("forsideSimonHead").src = photo2
