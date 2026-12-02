@@ -33,14 +33,14 @@ function setup(){
 
 
     //SPLASHSCREEN STUFF
-    setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody1},3970)
-    setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody2},4100)
+    setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody1},4687)
+    setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody2},4875)
 
 
     setTimeout(()=> {
         typeTextAndAnimate(gameInfo[document.querySelector(".selected").id].description, "#spil-beskrivelse", 30)
         document.getElementById("splash").style.display = "none"
-    }, 5000)
+    }, 6000)
 
     
 }
