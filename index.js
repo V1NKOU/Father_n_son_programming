@@ -1,4 +1,10 @@
 //Holy peak index js
+let images = {}
+let activeBox = null
+let canvas = null
+let currentGame = null
+const overlay = document.getElementById("game-overlay")
+
 const gameInfo = {
     spotlight:{
         name:"Spotlight",
@@ -13,25 +19,26 @@ const gameInfo = {
         description:"Asta, den lille slyngel, har for længe pisset mig af. Bank hende med hammeren så hurtigt som muligt når hun dukker op fra hullerne."
     }
 }
-let images = {}
-let typingInterval
 function setup(){
 
+    canvas = createCanvas(innerWidth, innerHeight)
+    canvas.parent("game-overlay")
+    noLoop()
     loadImgs()
 
     const games = document.querySelectorAll('.spil')
     for (let i=0; i < games.length; i++) {
         games[i].addEventListener('mouseenter', () => {
-            if (games[i].classList.contains('selected')) return
+            if (games[i].classList.contains('selected') || activeBox) return
             document.querySelector('.selected').classList.remove('selected')
             games[i].classList.add('selected')
             typeTextAndAnimate(gameInfo[games[i].id].description, "#spil-beskrivelse", 30)
         })
-        //games[i].addEventListener()
+        games[i].addEventListener("click", () => openGame(games[i]))
         //document.getElementById("spil-beskrivelse").textContent = gameInfo.spotlight.description
     }
-
-
+    document.getElementById("close-btn").addEventListener("click", closeGame)
+    document.addEventListener("keydown", key => { if (key.key === "Escape" && activeBox) closeGame() })
     //SPLASHSCREEN STUFF
     setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody1},4687)
     setTimeout(()=> {document.getElementById("splash-simon").src = images.simonFullBody2},4875)
@@ -67,6 +74,7 @@ function loadImgs() {
     })
 }
 
+
 function typeTextAndAnimate(text,to,delayMs) {
     clearInterval(typingInterval)
     const el = document.querySelector(to)
@@ -90,3 +98,59 @@ function typeTextAndAnimate(text,to,delayMs) {
         }
     },delayMs)
 }
+
+function startGame(id) {
+    const games = {//spotlight:Spotlight, 
+        hiroshima:Hiroshima, whackamole:Whackamole}
+    if (!games[id]) return
+    currentGame = new games[id]()
+    currentGame.start()
+    loop()
+}
+
+function stopGame() {
+    noLoop()
+    currentGame = null
+}
+
+function draw() {
+    if (!currentGame) return
+    currentGame.update()
+    currentGame.draw()
+    document.getElementById("timer").textContent = "Time Left: " + Math.round(currentGame.timeLeft())
+    document.getElementById("score").textContent = "Score: " + currentGame.score
+    if (currentGame.isOver()) endGame()
+}
+function endGame() {
+    //show final score, save highscore 
+    closeGame()
+}
+
+function withTransition(change) {
+    if (!document.startViewTransition) { change(); return Promise.resolve() }
+    return document.startViewTransition(change).finished
+}
+
+function openGame(box) {
+    if (activeBox) return
+    activeBox = box
+    box.style.viewTransitionName = "game"
+    withTransition(() => box.classList.add("activeGame")).then(() => {
+        overlay.classList.add("open")
+        document.getElementById(box.id + "-container").style.display = "block"
+        startGame(box.id)
+    })
+}
+
+function closeGame() {
+    const box = activeBox
+    stopGame()
+    overlay.classList.remove("open")
+    document.getElementById(box.id + "-container").style.display = "none"
+    withTransition(() => box.classList.remove("activeGame")).then(() => {
+        box.style.viewTransitionName = ""
+        activeBox = null
+    })
+}
+
+function windowResized() {resizeCanvas(innerWidth, innerHeight)}
