@@ -40,6 +40,7 @@ class Game {
 class Hiroshima extends Game{
     constructor() {
         super(20)
+        this.score = 0
         this.player = this.player = new Player(width / 2, height / 2, 100, 5)
         this.bombs = []
         this.lastSpawn = 0
@@ -49,6 +50,7 @@ class Hiroshima extends Game{
 
     start() {
         super.start()
+        this.score = 0
         this.bombs = []
         this.lastSpawn = millis()
         this.player.position.set(width / 2, height / 2)

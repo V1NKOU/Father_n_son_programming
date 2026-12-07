@@ -25,7 +25,7 @@ const gameInfo = {
 function preload() {
     hiroshimaBg = loadImage("./assets/hiroshimaBg.png")
     bombImg = loadImage("./assets/bomb.png")
-    poisonImg = loadImage("./assets/poisonarea.png")
+    poisonImg = loadImage("./assets/poisonArea.png")
     explosionImg = loadImage("./assets/explosion.gif", img => img.pause()) //pause så jeg selv kan vælge frame
     personImg = loadImage("./assets/person.png")
 }
