@@ -1,4 +1,5 @@
-const BOMB_MAX = 0.6 // bombens endelige størrelse
+const BOMB_START = 1
+const BOMB_END = 0.2
 const BOMB_ALPHA = 255 // opacity
 const ROT_SPEED = 0.0008
 
@@ -39,7 +40,7 @@ class Game {
 class Hiroshima extends Game{
     constructor() {
         super(20)
-        this.player = this.player = new Player(width / 2, height / 2, 40, 5)
+        this.player = this.player = new Player(width / 2, height / 2, 100, 5)
         this.bombs = []
         this.lastSpawn = 0
         this.inPoison = false
@@ -56,7 +57,7 @@ class Hiroshima extends Game{
     update() {
         const interval = lerp(1200, 300, this.progress())
         if (millis() - this.lastSpawn > interval) {
-            this.bombs.push(new Bomb(random(width), random(height), Math.random()*400, 2, 800, 3000))
+            this.bombs.push(new Bomb(random(width), random(height), max(50, Math.random()*400), 2, 800, 3000))
             this.lastSpawn = millis()
         }
         this.inPoison = false
@@ -108,25 +109,25 @@ class Bomb extends Ball {
     }
     isGone() { return this.stage === "gone" }
     show() {
-    const { x, y } = this.position
-    push()
-    imageMode(CENTER)
-    if (this.stage === "warning") {
-        noStroke(); fill(120, 120, 120, 110)
-        circle(x, y, this.diam) // gennemsigtigt område
-        const p = constrain(1 - this.innerDiam / this.diam, 0, 1)  // 0->1 over advarsel
-        tint(255, BOMB_ALPHA)
-        drawFit(bombImg, x, y, this.diam * BOMB_MAX * p) //så bomben gror i midten
-    } else if (this.stage === "explosion") {
-        explosionImg.setFrame(this.explosionFrame())
-        drawFit(explosionImg, x, y, this.diam)
-    } else if (this.stage === "poison") {
-        translate(x, y)
-        rotate((millis() - this.timer) * ROT_SPEED)
-        drawFit(poisonImg, 0, 0, this.diam)
+        const { x, y } = this.position
+        push()
+        imageMode(CENTER)
+        if (this.stage === "warning") {
+            noStroke(); fill(120, 120, 120, 110)
+            circle(x, y, this.diam)
+            const p = constrain(1 - this.innerDiam / this.diam, 0, 1)
+            tint(255, BOMB_ALPHA)
+            drawFit(bombImg, x, y, this.diam * lerp(BOMB_START, BOMB_END, p))
+        } else if (this.stage === "explosion") {
+            explosionImg.setFrame(this.explosionFrame())
+            drawFit(explosionImg, x, y, this.diam)
+        } else if (this.stage === "poison") {
+            translate(x, y)
+            rotate((millis() - this.timer) * ROT_SPEED)
+            drawFit(poisonImg, 0, 0, this.diam)
+        }
+        pop()
     }
-    pop()
-}
     explosionFrame() {
         let t = millis() - this.timer
         const frames = explosionImg.gifProperties.frames
@@ -156,7 +157,10 @@ class Player extends Ball {
         p.x = constrain(p.x, this.diam / 2, width - this.diam / 2)
         p.y = constrain(p.y, this.diam / 2, height - this.diam / 2)
     }
-    show() { 
-        //tegn spillerens img ved x,y
-    }
+    show() {
+    push()
+    imageMode(CENTER)
+    drawFit(personImg, this.position.x, this.position.y, this.diam)
+    pop()
+}
 }

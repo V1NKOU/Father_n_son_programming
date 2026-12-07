@@ -27,6 +27,7 @@ function preload() {
     bombImg = loadImage("./assets/bomb.png")
     poisonImg = loadImage("./assets/poisonarea.png")
     explosionImg = loadImage("./assets/explosion.gif", img => img.pause()) //pause så jeg selv kan vælge frame
+    personImg = loadImage("./assets/person.png")
 }
 
 function setup(){
