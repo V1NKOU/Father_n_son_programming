@@ -19,12 +19,27 @@
 <body>
     <main>
         <div class="page" id="forside" title="Side 1">
+            <div id="game-overlay">
+                <div id="close-btn">X</div>
+                <h1 id="timer">Time Left: </h1>
+                <h1 id="score">Score: </h1>
+                <div id="spotlight-container" style="display: none;">
+
+                </div>
+                <div id="hiroshima-container" style="display: none;">
+
+                </div>
+                <div id="whackamole-container" style="display: none;">
+
+                </div>
+            </div>
             <div id="splash">
                 <div id="splash-bg"></div>
                 <img id="splash-simon" src="./assets/suitedSimon0.png">
                 <img id="splash-trump" src="./assets/trumpKiss.png">
                 <img id="splash-bibi" src="./assets/bibiKiss.png">
             </div>
+
             <div id="simon-bg"></div>
             <div id="simon-bodyparts">
                 <img id="leftHand" class="decoration" src="./assets/hand.webp">
@@ -45,9 +60,10 @@
             </div>
         </div>
     </main>
-    <script src="./index.js"></script>
     <script src="./api_lib/myApi.js"></script>
     <script src="./api_lib/myClasses.js"></script>
+    <script src="./classes.js"></script>
+    <script src="./index.js"></script>
 </body>
 
 </html>

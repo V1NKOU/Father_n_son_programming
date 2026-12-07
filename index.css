@@ -19,6 +19,57 @@ body,
     box-sizing: border-box;
     font-family: "Lexend"
 }
+#game-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    height: 100vh;
+    width: 100vw;
+}
+#game-overlay.open {
+    display: block;
+}
+
+#game-overlay canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+#timer, #score { 
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+#close-btn {
+    display: block;
+    position: absolute;
+    text-align: center;
+    height: 100px;
+    width: 100px;
+    top: 20px;
+    right: 20px;
+    cursor: pointer;
+    z-index: 1;
+    background-color: grey;
+    font-size: 6rem;
+    border-radius: 50px;
+}
+#timer {
+    display: block;
+    text-align: left;
+}
+#score {
+    display: block;
+    text-align: left;
+}
+#spotlight-container, #hiroshima-container, #whackamole-container {
+    transition: 0.5s;
+}
+
+#hiroshima-container {
+    background-color: red;
+}
 
 #splash {
     position: absolute;
@@ -28,7 +79,7 @@ body,
     width: 100vw;
     height: 120vh;
     z-index: 10;
-    animation: splash 5s forwards;
+    animation: splash 5.625s forwards;
     background-color: white;
 }
 #splash-bg {
@@ -36,7 +87,7 @@ body,
     height: 100%;
     width: 100%;
     background-color: black;
-    animation: splashBackground 5s forwards;
+    animation: splashBackground 6.25s forwards;
 }
 #splash-simon {
     position: absolute;
@@ -50,14 +101,14 @@ body,
     left: 27%;
     bottom: -25vh;
     height: 120vh;
-    animation: swoopTrump 3s forwards;
+    animation: swoopTrump 4s forwards;
 }
 #splash-bibi {
     position: absolute;
     right: 27%;
     bottom: -25vh;
     height: 120vh;
-    animation: swoopBibi 3s forwards;
+    animation: swoopBibi 4s forwards;
 }
 
 #simon-bg {
@@ -205,6 +256,14 @@ body,
     flex-grow: 2.5;
     font-size: 2rem;
 }
+.activeGame {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 4;
+}
 
 #spotlight {
     border: 2px solid var(--spotlightDark);
@@ -225,6 +284,11 @@ body,
     background-image: url("./assets/whackamoleBg.jpg");
 }
 
+::view-transition-group(game) {
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(.33,.82,.67,1);
+}
+
 @keyframes fall {
     from { background-position: 0 0; }
     to   { background-position: 0 830px; }
@@ -243,17 +307,18 @@ body,
 }
 
 @keyframes splash {
-    0%   { opacity: 1; transform: translateY(0) scale(1);       animation-timing-function: linear; }
-    65%  { opacity: 1; transform: translateY(0) scale(1.1);     animation-timing-function: ease-out; }
-    75%  { opacity: 1; transform: translateY(100px) scale(1.5); }
-    80%  { opacity: 1; transform: translateY(100px) scale(1.5); animation-timing-function: ease-in-out; }
-    88%  { opacity: 1; transform: translateY(0) scale(1);       animation-timing-function: ease-in-out; }
+    0% { opacity: 1; transform: translateY(0) scale(1); animation-timing-function: linear; }
+    65% { opacity: 1; transform: translateY(0) scale(1.1); animation-timing-function: ease-out; }
+    75% { opacity: 1; transform: translateY(100px) scale(1.5); }
+    80% { opacity: 1; transform: translateY(100px) scale(1.5); animation-timing-function: ease-in-out; }
+    87% { opacity: 1; transform: translateY(0) scale(1); animation-timing-function: ease-in-out; }
     100% { opacity: 0; transform: translateY(0) scale(1); }
 }
 
 @keyframes splashBackground {
-    0%, 60% { opacity: 0; animation-timing-function: ease-in-out; }
-    75%, 80% { opacity: 1; animation-timing-function: ease-out; }
+    0% { opacity: 0; animation-timing-function: ease-in-out; }
+    60% { opacity: 0; animation-timing-function: ease-in-out; }
+    75% { opacity: 1; animation-timing-function: ease-out; }
     100% { opacity: 0; }
 }
 
