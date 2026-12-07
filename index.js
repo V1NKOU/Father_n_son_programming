@@ -113,8 +113,8 @@ function typeTextAndAnimate(text,to,delayMs) {
 function startGame(id) {
     const games = {
         //spotlight:Spotlight, 
-        hiroshima:Hiroshima
-        //whackamole:Whackamole
+        hiroshima:Hiroshima,
+        whackamole:Whackamole
         }
     if (!games[id]) return
     currentGame = new games[id]()
@@ -168,3 +168,10 @@ function closeGame() {
 }
 
 function windowResized() {resizeCanvas(innerWidth, innerHeight)}
+
+function stopGame() {
+    noLoop()
+    if (currentGame && currentGame.stop) currentGame.stop()
+    currentGame = null
+    cursor() // vis musen igen
+}
