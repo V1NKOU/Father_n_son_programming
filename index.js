@@ -3,6 +3,8 @@ let images = {}
 let activeBox = null
 let canvas = null
 let currentGame = null
+let playerImgs = null
+let hiroshimaBg, bombImg, explosionImg, poisonImg
 const overlay = document.getElementById("game-overlay")
 
 const gameInfo = {
@@ -19,6 +21,14 @@ const gameInfo = {
         description:"Asta, den lille slyngel, har for længe pisset mig af. Bank hende med hammeren så hurtigt som muligt når hun dukker op fra hullerne."
     }
 }
+
+function preload() {
+    hiroshimaBg = loadImage("./assets/hiroshimaBg.png")
+    bombImg = loadImage("./assets/bomb.png")
+    poisonImg = loadImage("./assets/poisonarea.png")
+    explosionImg = loadImage("./assets/explosion.gif", img => img.pause()) //pause så jeg selv kan vælge frame
+}
+
 function setup(){
 
     canvas = createCanvas(innerWidth, innerHeight)
@@ -47,7 +57,7 @@ function setup(){
     setTimeout(()=> {
         typeTextAndAnimate(gameInfo[document.querySelector(".selected").id].description, "#spil-beskrivelse", 30)
         document.getElementById("splash").style.display = "none"
-    }, 6000)
+    }, 5600)
 
     
 }
@@ -100,8 +110,11 @@ function typeTextAndAnimate(text,to,delayMs) {
 }
 
 function startGame(id) {
-    const games = {//spotlight:Spotlight, 
-        hiroshima:Hiroshima, whackamole:Whackamole}
+    const games = {
+        //spotlight:Spotlight, 
+        hiroshima:Hiroshima
+        //whackamole:Whackamole
+        }
     if (!games[id]) return
     currentGame = new games[id]()
     currentGame.start()
@@ -118,7 +131,7 @@ function draw() {
     currentGame.update()
     currentGame.draw()
     document.getElementById("timer").textContent = "Time Left: " + Math.round(currentGame.timeLeft())
-    document.getElementById("score").textContent = "Score: " + currentGame.score
+    document.getElementById("score").textContent = "Score: " + Math.floor(currentGame.score)
     if (currentGame.isOver()) endGame()
 }
 function endGame() {

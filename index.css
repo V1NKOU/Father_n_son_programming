@@ -29,14 +29,12 @@ body,
 }
 #game-overlay.open {
     display: block;
-    z-index: 4;
 }
 
 #game-overlay canvas {
     position: absolute;
     top: 0;
     left: 0;
-    z-index: 0;
 }
 #timer, #score { 
     position: relative;
@@ -264,7 +262,7 @@ body,
     height: 100vh;
     left: 0;
     top: 0;
-
+    z-index: 4;
 }
 
 #spotlight {
