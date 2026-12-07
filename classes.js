@@ -117,7 +117,7 @@ class Bomb extends Ball {
             circle(x, y, this.diam)
             const p = constrain(1 - this.innerDiam / this.diam, 0, 1)
             tint(255, BOMB_ALPHA)
-            drawFit(bombImg, x, y, this.diam * lerp(BOMB_START, BOMB_END, p))
+            drawFit(bombImg, x, y, this.diam * lerp(BOMB_START, BOMB_END, p))   // big → small
         } else if (this.stage === "explosion") {
             explosionImg.setFrame(this.explosionFrame())
             drawFit(explosionImg, x, y, this.diam)
@@ -158,9 +158,9 @@ class Player extends Ball {
         p.y = constrain(p.y, this.diam / 2, height - this.diam / 2)
     }
     show() {
-    push()
-    imageMode(CENTER)
-    drawFit(personImg, this.position.x, this.position.y, this.diam)
-    pop()
-}
+        push()
+        imageMode(CENTER)
+        drawFit(personImg, this.position.x, this.position.y, this.diam)
+        pop()
+    }
 }
